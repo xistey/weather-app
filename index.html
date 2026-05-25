@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Weather App</title>
+<style>
+body{font-family:sans-serif;margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#1a1a2e;color:white}
+.container{background:#16213e;padding:2rem;border-radius:16px;width:90%;max-width:400px;text-align:center}
+h1{color:#00d4aa;margin-bottom:1.5rem}
+.search{display:flex;gap:.5rem;margin-bottom:1.5rem}
+input{flex:1;padding:.6rem;border:none;border-radius:6px;background:#0a0a0f;color:white;font-size:1rem}
+button{padding:.6rem 1rem;border:none;border-radius:6px;background:#e94560;color:white;cursor:pointer;font-weight:bold}
+.weather{display:none}
+.weather .temp{font-size:4rem;font-weight:bold;color:#00d4aa;margin:.5rem 0}
+.weather .desc{font-size:1.2rem;color:#888;text-transform:capitalize}
+.weather .details{display:flex;justify-content:space-around;margin-top:1rem;padding-top:1rem;border-top:1px solid #0f3460}
+.weather .details div{color:#888;font-size:.9rem}
+.weather .details span{color:#00d4aa;font-weight:bold;display:block;font-size:1.2rem}
+.error{color:#e94560;display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌤 Weather</h1>
+<div class="search">
+<input id="city" placeholder="City name" value="London">
+<button onclick="getWeather()">Search</button>
+</div>
+<div class="error" id="error">City not found</div>
+<div class="weather" id="weather">
+<div class="temp" id="temp"></div>
+<div class="desc" id="desc"></div>
+<div class="details">
+<div>Humidity<br><span id="humidity">-</span></div>
+<div>Wind<br><span id="wind">-</span></div>
+<div>Feels Like<br><span id="feels">-</span></div>
+</div></div>
+<script>
+async function getWeather(){
+const city=document.getElementById('city').value.trim();
+if(!city)return;
+try{
+const res=await fetch('https://wttr.in/'+city+'?format=j1');
+const data=await res.json();
+const c=data.current_condition[0];
+document.getElementById('weather').style.display='block';
+document.getElementById('error').style.display='none';
+document.getElementById('temp').textContent=c.temp_C+'°C';
+document.getElementById('desc').textContent=c.weatherDesc[0].value;
+document.getElementById('humidity').textContent=c.humidity+'%';
+document.getElementById('wind').textContent=c.windspeedKmph+' km/h';
+document.getElementById('feels').textContent=c.FeelsLikeC+'°C';
+}catch{
+document.getElementById('weather').style.display='none';
+document.getElementById('error').style.display='block';
+}}
+getWeather();
+</script>
+</body>
+</html>
